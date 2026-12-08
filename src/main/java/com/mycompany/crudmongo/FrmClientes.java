@@ -115,15 +115,22 @@ public class FrmClientes extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "Id", "Nombre", "Apellido", "Edad"
+                "Id", "Nombre", "Ciudad", "Edad"
             }
         ) {
             Class[] types = new Class [] {
                 java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Integer.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
             }
         });
         tblClientes.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -269,7 +276,7 @@ public class FrmClientes extends javax.swing.JFrame {
 
     private void tblClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblClientesMouseClicked
         // TODO add your handling code here:
-        
+
         int fila = tblClientes.getSelectedRow();
 
         if (fila >= 0) {
@@ -278,7 +285,7 @@ public class FrmClientes extends javax.swing.JFrame {
             txtCiudad.setText(modelo.getValueAt(fila, 2).toString());
             txtEdad.setText(modelo.getValueAt(fila, 3).toString());
         }
-        
+
     }//GEN-LAST:event_tblClientesMouseClicked
 
     /**
